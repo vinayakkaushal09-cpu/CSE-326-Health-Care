@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareFind - Healthcare Directory</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header Landmark -->
+  <header>
+    <h1>CareFind - Healthcare Directory</h1>
+    <p>Compare nearby clinics, labs, pharmacies, and support facilities with consistent public information.</p>
+  </header>
+
+  <!-- Navigation Landmark -->
+  <nav>
+    <a href="#search">Search</a> |
+    <a href="#directory">Directory</a> |
+    <a href="#feedback">Feedback</a> |
+    <a href="#admin">Admin</a>
+  </nav>
+
+  <!-- Main Content Landmark -->
+  <main>
+    <!-- Section 1: Search & Filter -->
+    <section id="search" class="box">
+      <h2>1. Search &amp; Filter Facilities</h2>
+      <label for="searchName">Facility Name:</label>
+      <input type="search" id="searchName" list="nameList" placeholder="Pick or type facility name">
+      <datalist id="nameList">
+        <option value="City Care Clinic">
+        <option value="Metro Diagnostic Lab">
+        <option value="HealthPlus Pharmacy">
+        <option value="Hope Support Center">
+      </datalist>
+
+      <label for="catFilter">Category:</label>
+      <select id="catFilter">
+        <option value="All">All</option>
+        <option value="Clinic">Clinic</option>
+        <option value="Lab">Lab</option>
+        <option value="Pharmacy">Pharmacy</option>
+        <option value="Support">Support</option>
+      </select>
+
+      <label for="statusFilter">Status:</label>
+      <select id="statusFilter">
+        <option value="All">All</option>
+        <option value="Verified">Verified</option>
+        <option value="Pending">Pending</option>
+      </select>
+
+      <button type="button" onclick="showList()">Search / Filter</button>
+      <button type="button" onclick="resetFilter()">Reset</button>
+      <p id="catNote"></p>
+    </section>
+
+    <!-- Section 2: Facility Profiles & Comparison Table -->
+    <section id="directory" class="box">
+      <h2>2. Facility Profiles &amp; Comparison</h2>
+      <div id="cards"></div>
+      <hr />
+      <table border="1">
+        <caption>Public Healthcare Facilities Comparison</caption>
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Category</th>
+            <th scope="col">Location</th>
+            <th scope="col">Hours</th>
+            <th scope="col">Phone</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </section>
+
+    <!-- Section 3: User Feedback -->
+    <section id="feedback" class="box">
+      <h2>3. User Feedback</h2>
+      <form>
+        <fieldset>
+          <legend>Write Feedback</legend>
+          <label for="fbName">Your Name:</label><br />
+          <input type="text" id="fbName" placeholder="Enter your name"><br />
+          <label for="fbRate">Rating:</label><br />
+          <select id="fbRate">
+            <option value="5">5 - Excellent</option>
+            <option value="4">4 - Good</option>
+            <option value="3">3 - Average</option>
+            <option value="2">2 - Fair</option>
+            <option value="1">1 - Poor</option>
+          </select><br />
+          <label for="fbComment">Comment:</label><br />
+          <textarea id="fbComment" rows="3" cols="40" placeholder="Share your experience"></textarea><br />
+          <button type="button" onclick="addFeedback()">Submit Feedback</button>
+        </fieldset>
+      </form>
+      <p id="fbMsg"></p>
+      <div id="fbList">
+        <article class="card">
+          <strong>Priya Sharma</strong> (Rating: 5/5) - <em>City Care Clinic</em>
+          <p>Clean clinic with polite staff and clear consultation hours.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 4: Admin Management -->
+    <section id="admin" class="box">
+      <h2>4. Admin Management</h2>
+      <form>
+        <fieldset>
+          <legend>Add New Facility</legend>
+          <label for="newName">Facility Name:</label><br />
+          <input type="text" id="newName" placeholder="e.g., Green Valley Clinic"><br />
+          <label for="newCat">Category:</label><br />
+          <select id="newCat">
+            <option value="Clinic">Clinic</option>
+            <option value="Lab">Lab</option>
+            <option value="Pharmacy">Pharmacy</option>
+            <option value="Support">Support</option>
+          </select><br />
+          <label for="newLoc">Location:</label><br />
+          <input type="text" id="newLoc" placeholder="e.g., Sector 14, Main Road"><br />
+          <label for="newHours">Hours:</label><br />
+          <input type="text" id="newHours" placeholder="e.g., 9:00 AM - 8:00 PM"><br />
+          <label for="newPhone">Phone:</label><br />
+          <input type="tel" id="newPhone" placeholder="e.g., 9876543210"><br />
+          <label for="newStatus">Status:</label><br />
+          <select id="newStatus">
+            <option value="Verified">Verified</option>
+            <option value="Pending">Pending</option>
+          </select><br />
+          <button type="button" onclick="addFacility()">Add Facility</button>
+        </fieldset>
+      </form>
+      <p id="adminMsg"></p>
+    </section>
+  </main>
+
+  <!-- Aside Landmark: Service Categories Guide -->
+  <aside class="box">
+    <h3>Service Categories Guide</h3>
+    <dl>
+      <dt><strong>Clinic</strong></dt>
+      <dd>Outpatient checkups, general physicians, and basic medical consultation.</dd>
+      <dt><strong>Lab</strong></dt>
+      <dd>Diagnostic blood tests, health panels, and imaging services.</dd>
+      <dt><strong>Pharmacy</strong></dt>
+      <dd>Prescription medicines, first-aid supplies, and over-the-counter drugs.</dd>
+      <dt><strong>Support</strong></dt>
+      <dd>Counseling, physiotherapy, rehabilitation, and community health aid.</dd>
+    </dl>
+  </aside>
+
+  <!-- Footer Landmark -->
+  <footer>
+    <small>&copy; 2026 CareFind - Public Healthcare Facility Directory. 1st Semester Web Project.</small>
+  </footer>
+
+  <!-- Basic JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
